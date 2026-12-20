@@ -1,0 +1,84 @@
+---
+title: Bank System
+---
+classDiagram
+    direction TB
+
+%% ── Relationships ─────────────────────────────────────────
+%% o--  aggregation (diamond on the owner: it HAS A List of the other)
+%% <|-- inheritance (subclass extends the class the triangle points at)
+%% "field" next to the owner = the List field that holds them.
+%% (Labels at the ends, not "A o-- B : label", keep the picture compact.)
+AccountController "customers" o-- "0..*" Customer
+AccountController "accounts" o-- "0..*" Account
+Customer "accounts" o-- "0..*" Account
+
+Account <|-- SavingsAccount
+Account <|-- CheckingAccount
+Customer <|-- Person
+Customer <|-- Company
+
+%% ── Classes ───────────────────────────────────────────────
+%% +public  -private  #protected   name$ = static   method()* = abstract
+class AccountController {
+-List~Customer~ customers
+-List~Account~ accounts
++createCustomer(String name, String address, String type) Customer
++createAccount(Customer customer, String type) Account
++removeCustomer(Customer customer) void
++removeAccount(Account account) void
++getCustomers() List~Customer~
++getAccounts() List~Account~
+}
+
+class Account {
+<<abstract>>
+-long ACCOUNT_ID
+-long nextAccountId$
+#double balance
++Account()
++withdraw(double amount) double
++deposit(double amount) void
++correctBalance(double amount) void
++getACCOUNT_ID() long
++getBalance() double
+}
+
+class SavingsAccount {
+-double interestRate
++addInterest() void
++getInterestRate() double
++setInterestRate(double rate) void
+}
+
+class CheckingAccount {
+-int nextCheckNumber
++getNextCheckNumber() int
+    }
+
+class Customer {
+<<abstract>>
+-long CUSTOMER_ID
+-long nextCustomerId$
+-String name
+-String address
+-List~Account~ accounts
++Customer(String name, String address)
++addAccount(Account account) void
++removeAccount(Account account) void
++chargeAllAccounts(double amount)* void
++getAccounts() List~Account~
++getCUSTOMER_ID() long
++getName() String
++setName(String name) void
++getAddress() String
++setAddress(String address) void
+}
+
+class Person {
++chargeAllAccounts(double amount) void
+}
+
+class Company {
++chargeAllAccounts(double amount) void
+}
